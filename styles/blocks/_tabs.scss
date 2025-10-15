@@ -1,0 +1,54 @@
+@use '../helpers'as *;
+
+.tabs {
+	border-block: var(--border);
+
+	&__item {
+		display: none;
+		border-top: var(--border);
+		padding-block: rem(80);
+
+		&.show-tab {
+			display: block;
+		}
+
+		&-wrapper {
+			display: grid;
+			grid-template-columns: 25% 1fr auto;
+			align-items: center;
+			column-gap: rem(50);
+
+			@include tablet {
+				column-gap: rem(40);
+			}
+
+			@include mobile {
+				grid-template-columns: auto 35%;
+				grid-template-rows: repeat(2, auto);
+				column-gap: rem(30);
+				row-gap: rem(30);
+			}
+		}
+
+		@include tablet {
+			padding-block: rem(60);
+		}
+	}
+
+	&__empty {
+		display: none;
+
+		&-wrapper {
+			text-align: center;
+			padding-block: rem(50) rem(100);
+		}
+
+		&-title {
+			color: var(--color-dark-15)
+		}
+
+		&.show-tab-message {
+			display: block;
+		}
+	}
+}

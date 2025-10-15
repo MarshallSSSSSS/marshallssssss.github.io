@@ -1,0 +1,60 @@
+@use '../helpers' as *;
+
+.cards__intro {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(50);
+    padding-block: rem(155);
+    padding-right: rem(80);
+    border-right: var(--border);
+
+    &:last-child {
+        row-gap: unset;
+    }
+
+    @include laptop {
+        padding-right: rem(60);
+    }
+
+    @include tablet {
+
+        padding-block: rem(40);
+        padding-right: 0;
+        row-gap: rem(40);
+        border-right: none;
+
+        &-img {
+            max-width: rem(60);
+
+            @include mobile {
+                max-width: rem(50);
+            }
+        }
+
+    }
+
+    @include mobile {
+        row-gap: rem(20);
+        padding-block: rem(50);
+        padding-right: 0;
+        border-right: none;
+    }
+    
+    &-descr {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(18);
+
+        @include mobile {
+            row-gap: rem(6);
+        }
+    }
+
+    &-download {
+        display: flex;
+
+        @include tablet {
+            justify-content: center;
+        }
+    }
+}

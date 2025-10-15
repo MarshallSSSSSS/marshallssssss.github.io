@@ -1,0 +1,87 @@
+@use '../helpers'as *;
+
+.cards__content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(30);
+    padding-block: rem(80);
+    padding-left: rem(80);
+
+    @include laptop {
+        padding-left: rem(60);
+    }
+
+    @include tablet {
+        padding-block: rem(30);
+        padding-left: 0;
+        gap: rem(20);
+    }
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        row-gap: rem(16);
+        padding-block: rem(30);
+        border-top: var(--border);
+    }
+
+    &-card {
+        display: grid;
+        align-items: start;
+        row-gap: rem(20);
+        padding: rem(40);
+        background-color: var(--color-dark-10);
+        border-radius: rem(12);
+        border: rem(1) solid var(--color-dark-15);
+
+        @include tablet {
+            padding: rem(30);
+            row-gap: rem(16);
+        }
+
+        @include mobile {
+            padding: rem(24);
+            row-gap: rem(4);
+        }
+    }
+
+    &-title {
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    &-rows {
+        grid-template-rows: repeat(4, auto);
+        grid-template-columns: none;
+    }
+
+    &-row {
+        display: flex;
+        column-gap: rem(20);
+
+        @include mobile {
+            row-gap: rem(10);
+        }
+
+        @include mobile-s {
+            grid-auto-flow: dense;
+        }
+
+        &--two-col {
+            display: grid;
+            grid-template-columns: 25% auto;
+
+            @include laptop {
+                grid-template-columns: 30% auto;
+            }
+
+            @include mobile {
+                grid-template-columns: 1fr;
+                row-gap: rem(16);
+            }
+        }
+    }
+
+    &-img {
+        border-radius: rem(12);
+    }
+}

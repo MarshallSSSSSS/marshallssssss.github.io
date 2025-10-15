@@ -1,0 +1,33 @@
+@use 'normalize';
+@use 'fonts';
+@use 'variables';
+@use 'utils';
+@use 'globals';
+
+@use 'blocks/header';
+@use 'blocks/icon';
+@use 'blocks/logo';
+@use 'blocks/burger';
+@use 'blocks/button';
+
+@use 'blocks/explore';
+@use 'blocks/metrics';
+@use 'blocks/team';
+@use 'blocks/advantages';
+
+@use 'blocks/section-head';
+
+@use 'blocks/cards';
+@use 'blocks/cards-intro';
+@use 'blocks/cards-card';
+
+@use 'blocks/tabs';
+@use 'blocks/tabs-btn';
+@use 'blocks/tabs-author';
+@use 'blocks/tabs-preview';
+
+@use 'blocks/reviews';
+
+@use 'blocks/about';
+
+@use 'blocks/footer';

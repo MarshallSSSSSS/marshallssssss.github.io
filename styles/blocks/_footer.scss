@@ -1,0 +1,117 @@
+@use '../helpers'as *;
+
+.footer {
+	background-color: var(--color-dark);
+
+	&__body {
+		padding: rem(60) 0;
+		border-bottom: rem(1) solid var(--color-dark-15);
+	}
+
+	&__menu {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(rem(180), 1fr));
+		align-items: start;
+		column-gap: fluid(80, 20);
+		row-gap: rem(40);
+
+		@include tablet {
+			grid-template-columns: repeat(2, 1fr);
+			row-gap: rem(40);
+		}
+
+		@include mobile {
+			column-gap: rem(20);
+		}
+
+		&-column {
+			display: grid;
+			row-gap: fluid(36, 16);
+
+			&:last-child {
+				@include tablet {
+					grid-column: 1 / -1;
+
+					.footer__menu-list {
+						flex-direction: row;
+						flex-wrap: wrap;
+						gap: rem(12);
+						min-width: 0;
+					}
+				}
+			}
+		}
+
+		&-list {
+			display: flex;
+			flex-direction: column;
+			row-gap: fluid(18, 8);
+
+		}
+
+		&-item {
+			display: flex;
+			align-items: center;
+			column-gap: rem(8);
+		}
+
+		&-link.button {
+			padding: fluid(10, 8) fluid(16, 14);
+		}
+
+		&-badge {
+			font-size: fluid(16, 12);
+			padding: rem(4) rem(12);
+			padding: fluid(4, 2) fluid(12, 10);
+			border: rem(1) solid transparent;
+			background: linear-gradient(var(--color-dark-10), var(--color-dark-10)) padding-box, linear-gradient(45deg, var(--color-dark-15) 36%, var(--color-yellow) 100%) border-box;
+			border-radius: rem(6);
+			color: var(--color-white);
+		}
+	}
+
+	&__info {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		column-gap: 1rem;
+		padding: rem(40);
+		color: var(--color-dark-40);
+
+		@include laptop {
+		 padding-block: rem(24);
+		}
+
+		@include mobile {
+			flex-direction: column;
+			row-gap: rem(20);
+		}
+
+		&-menu {
+			&-list {
+				display: flex;
+			}
+
+			&-item:not(:last-child)::after {
+				content: '|';
+				margin: 0 rem(11);
+			}
+		}
+	}
+
+	.social {
+
+		@include mobile {
+			order: -1;
+		}
+		
+		&__list {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			column-gap: rem(20);
+			color: var(--color-white);
+		}
+	}
+	
+}

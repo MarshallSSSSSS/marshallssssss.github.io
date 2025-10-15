@@ -1,0 +1,29 @@
+@use '../helpers' as *;
+
+.tabs__author {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    column-gap: rem(16);
+
+    @include tablet {
+        column-gap: rem(10);
+    }
+
+    @include mobile {
+        column-gap: rem(8);
+    }
+
+    &-img {
+        border-radius: rem(100);
+        background-color: var(--color-dark-15);
+
+        @include tablet {
+            max-width: rem(60);
+        }
+    }
+
+    &-info {
+        align-self: center;
+    }
+}

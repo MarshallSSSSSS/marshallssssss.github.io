@@ -1,0 +1,60 @@
+@use '../helpers' as *;
+
+.advantages {
+    &-card {
+        display: grid; 
+        row-gap: rem(30);
+
+        @include laptop {
+            row-gap: rem(20);
+        }
+
+        @include mobile {
+            row-gap: rem(14);
+        }
+
+        &__img {
+            @include laptop {
+                width: rem(40);
+            }
+
+            @include mobile {
+                width: rem(30);
+            }
+        }
+
+        &__link {
+            display: grid;
+            row-gap: rem(4);
+
+            --circleSize: #{rem(52)};
+            --circleML: #{rem(20)};
+
+            position: relative;
+            padding-right: calc(var(--circleSize) + var(--circleML));
+
+            &::after {
+                @include square(var(--circleSize));
+                @include abs-y;
+
+                content: '';
+                right: 0;
+                background: url('../icons/arr-top-r-black.svg') center no-repeat var(--color-yellow);
+                border-radius: 50%;
+
+            }
+
+            @include laptop {
+            --circleSize: #{rem(44)};
+            --circleML: #{rem(14)};
+
+            row-gap: rem(2);
+        }
+        }
+
+        &__descr {
+            font-family: var(--font-family-accent);
+            @include fluid-text(20, 14);
+        }
+    }   
+}

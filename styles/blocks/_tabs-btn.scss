@@ -1,0 +1,40 @@
+@use '../helpers' as *;
+
+.tabs__buttons {
+    
+    display: flex;
+    align-items: center;
+    column-gap: rem(20);
+    padding-block: rem(50);
+
+    @include tablet {
+        column-gap: rem(14);
+        padding-block: rem(40);
+        overflow-x: scroll;
+    }
+
+    @include mobile {
+        padding-block: rem(20);
+    }
+
+    &-btn {
+        padding: rem(30) rem(24);
+        min-width: rem(150);
+        width: 100%;
+        border-radius: rem(8);
+
+        @include tablet {
+            padding: rem(24) rem(20);
+        }
+
+        @include mobile {
+            padding: rem(18) rem(16);
+        }
+    }
+
+    .active {
+        color: var(--color-white);
+        background-color: var(--color-dark-10);
+        pointer-events: none;
+    }
+}
